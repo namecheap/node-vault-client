@@ -27,6 +27,10 @@ once more in each worker thread that loads it. The client behaves the same other
 `--no-deprecation` silences the warning, as for any deprecation. Under `--throw-deprecation` it is
 emitted as a plain `Warning` with the same code, so loading the client does not end the process.
 
+The npm [`config`](https://www.npmjs.com/package/config) package is an optional peer dependency: it is
+needed only by [`fillNodeConfig()`](#VaultClient+fillNodeConfig). Install it yourself if you use that
+method (`npm install config`); npm no longer installs it for you.
+
 Upgrading from 2.x? [MIGRATION.md](MIGRATION.md) lists what can need a change and what to check.
 
 ### TypeScript

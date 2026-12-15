@@ -1,10 +1,8 @@
 'use strict';
 
-// `long-timeout` is unmaintained (last release 2016) but tiny (~50 LOC), dependency-free and
-// stable: it only works around setTimeout's 32-bit signed-int limit (~24.8 days), which real
-// Vault token TTLs can exceed. Audited and deliberately kept as-is (see issue #111); revisit
-// only if a maintained alternative or a Node.js core fix appears.
-const lt = require('long-timeout');
+// setTimeout() without the 32-bit limit (~24.8 days), which real Vault token TTLs can exceed.
+// It replaces the unmaintained `long-timeout` package (see issue #111).
+const lt = require('../longTimeout');
 const AuthToken = require('./AuthToken');
 
 /** Renew at the halfway point of the token's remaining lifetime. */
@@ -357,7 +355,7 @@ class VaultBaseAuth {
     /**
      * Cancel any pending token-refresh timer.
      *
-     * When a renewable token is fetched the client arms a `long-timeout` timer to renew it
+     * When a renewable token is fetched the client arms a renewal timer to renew it
      * before it expires. That timer keeps the Node.js event loop alive, so a short-lived
      * script never exits on its own. Call this (or {@link VaultClient#close}) once you are
      * done with the client to release the event loop. Safe to call when no timer is armed

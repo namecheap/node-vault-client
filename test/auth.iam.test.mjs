@@ -316,4 +316,32 @@ describe('Unit AWS auth backend :: IAM', function () {
             expect(base64decode(encoded)).to.equal(input);
         });
     });
+
+    describe('default credential chain', function () {
+        const NAMES = ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN', 'AWS_PROFILE'];
+        let saved;
+
+        beforeEach(function () {
+            saved = _.pick(process.env, NAMES);
+            NAMES.forEach((name) => delete process.env[name]);
+        });
+
+        afterEach(function () {
+            NAMES.forEach((name) => delete process.env[name]);
+            Object.assign(process.env, saved);
+        });
+
+        it('reads credentials from the environment when the config has none', async function () {
+            const auth = new VaultIAMAuth(getApiStub(), logger, {
+                role: 'MyRole',
+                iam_server_id_header_value: 'https://vault.fake.com',
+            });
+            process.env.AWS_ACCESS_KEY_ID = 'FAKE_ENV_ACCESS_KEY';
+            process.env.AWS_SECRET_ACCESS_KEY = 'FAKE_ENV_SECRET_KEY';
+
+            const credentials = await auth.__getCredentials();
+            expect(credentials.accessKeyId).to.equal('FAKE_ENV_ACCESS_KEY');
+            expect(credentials.secretAccessKey).to.equal('FAKE_ENV_SECRET_KEY');
+        });
+    });
 });

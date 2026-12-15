@@ -46,9 +46,8 @@
   "author": "Namecheap <opensource@namecheap.com>",
   "license": "Apache-2.0",
   "dependencies": {
-    "@aws-sdk/credential-providers": "^3.1130.0",
-    "aws4": "^1.13.2",
-    "long-timeout": "^0.1.1"
+    "@aws-sdk/credential-provider-node": "^3.973.0",
+    "aws4": "^1.13.2"
   },
   "peerDependencies": {
     "config": ">=1 <5"
@@ -74,5 +73,10 @@
     "sinon": "^22.1.0",
     "sinon-chai": "^4.0.1",
     "typescript": "^7.0.2"
+  },
+  "peerDependenciesMeta": {
+    "config": {
+      "optional": true
+    }
   }
 }

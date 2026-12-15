@@ -1,3 +1,19 @@
+# Unreleased
+
+- **`config` is an optional peer dependency.** npm 7 and later installed `config` (and `json5`)
+  into every project that uses this client, although only `fillNodeConfig()` needs it.
+  It is now marked optional in `peerDependenciesMeta`. Projects that call `fillNodeConfig()`
+  install `config` themselves; without it the method throws `VaultError` (`NPM package "config"
+  isn't installed`) as before.
+- **`long-timeout` is replaced.** The unmaintained package (last release 2016) is replaced by
+  `src/longTimeout.js`, which waits out a renewal delay longer than 2^31-1 ms in steps, as before.
+  The client has one runtime dependency fewer; renewal timing is unchanged.
+- **`@aws-sdk/credential-provider-node` instead of `@aws-sdk/credential-providers`.** IAM auth
+  without `credentials` in the config uses the same default AWS chain as before (environment,
+  SSO, shared ini files, web identity, process, ECS and EC2 metadata), now taken directly from
+  `@aws-sdk/credential-provider-node`. The browser-side providers, such as Cognito, are no
+  longer installed.
+
 # 3.3.0 Release notes (2026-11-12)
 
 Upgrading from 3.2.x needs no code change. Both additions are opt-in or additive:
