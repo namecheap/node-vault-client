@@ -11,7 +11,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire } from 'node:module';
 
 // The same module object src/auth/VaultBaseAuth.js uses; it reads lt.setTimeout per call.
-const lt = createRequire(import.meta.url)('long-timeout');
+const lt = createRequire(import.meta.url)('../../src/longTimeout.js');
 
 // Where a timer came from. A renewal timer that fires re-arms from inside its own callback, so
 // the label rides the async context the client was first used in rather than whatever test

@@ -5,6 +5,9 @@
   It is now marked optional in `peerDependenciesMeta`. Projects that call `fillNodeConfig()`
   install `config` themselves; without it the method throws `VaultError` (`NPM package "config"
   isn't installed`) as before.
+- **`long-timeout` is replaced.** The unmaintained package (last release 2016) is replaced by
+  `src/longTimeout.js`, which waits out a renewal delay longer than 2^31-1 ms in steps, as before.
+  The client has one runtime dependency fewer; renewal timing is unchanged.
 
 # 3.3.0 Release notes (2026-11-12)
 

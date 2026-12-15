@@ -47,8 +47,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@aws-sdk/credential-providers": "^3.1130.0",
-    "aws4": "^1.13.2",
-    "long-timeout": "^0.1.1"
+    "aws4": "^1.13.2"
   },
   "peerDependencies": {
     "config": ">=1 <5"
