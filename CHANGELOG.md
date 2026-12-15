@@ -1,5 +1,17 @@
-# Unreleased
+# 3.4.0 Release notes (2026-12-15)
 
+Upgrading from 3.3.x needs no code change, with one exception: a project that calls
+`fillNodeConfig()` must have `config` in its own dependencies (`npm install config`), because npm
+no longer installs it for you.
+
+Changes in this release:
+
+- **Deprecation warning on Node.js 20 (#221).** Node.js 20 reached end-of-life on 2026-04-30.
+  On Node.js 20 the client emits a `DeprecationWarning` with code `NVC_DEP_NODE_20` when it is
+  loaded: once per process, and once more in each worker thread that loads it. `--no-deprecation`
+  silences it; under `--throw-deprecation` it is emitted as a plain `Warning`, so loading the
+  client does not end the process. The client works as before otherwise. The next major release
+  will require Node.js 22 or later.
 - **`config` is an optional peer dependency.** npm 7 and later installed `config` (and `json5`)
   into every project that uses this client, although only `fillNodeConfig()` needs it.
   It is now marked optional in `peerDependenciesMeta`. Projects that call `fillNodeConfig()`
