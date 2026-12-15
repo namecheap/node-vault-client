@@ -74,5 +74,10 @@
     "sinon": "^22.1.0",
     "sinon-chai": "^4.0.1",
     "typescript": "^7.0.2"
+  },
+  "peerDependenciesMeta": {
+    "config": {
+      "optional": true
+    }
   }
 }

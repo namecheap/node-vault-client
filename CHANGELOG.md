@@ -1,3 +1,11 @@
+# Unreleased
+
+- **`config` is an optional peer dependency.** npm 7 and later installed `config` (and `json5`)
+  into every project that uses this client, although only `fillNodeConfig()` needs it.
+  It is now marked optional in `peerDependenciesMeta`. Projects that call `fillNodeConfig()`
+  install `config` themselves; without it the method throws `VaultError` (`NPM package "config"
+  isn't installed`) as before.
+
 # 3.3.0 Release notes (2026-11-12)
 
 Upgrading from 3.2.x needs no code change. Both additions are opt-in or additive:
