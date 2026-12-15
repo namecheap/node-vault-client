@@ -37,7 +37,7 @@ jobs:
       - name: Audit dependencies
         # Gate on high/critical only: moderate advisories are usually in dev/transitive
         # tooling (mocha/eslint/sinon) and would block release CI with noise unrelated to
-        # the shipped runtime (deps: @aws-sdk/credential-providers, aws4).
+        # the shipped runtime (deps: @aws-sdk/credential-provider-node, aws4).
         # Snyk and CodeQL run as additional, broader security gates on every PR.
         run: npm audit --audit-level=high
 

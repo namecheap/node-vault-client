@@ -2,9 +2,27 @@
 
 const VaultBaseAuth = require('./VaultBaseAuth');
 const aws4 = require('aws4');
-const { fromNodeProviderChain } = require('@aws-sdk/credential-providers');
 const errors = require('../errors');
 const warnOnce = require('../warnOnce');
+
+/**
+ * The AWS SDK's default Node.js credential chain (environment, SSO, shared ini files, web
+ * identity, process, ECS and EC2 metadata), loaded on first use. This is what
+ * `fromNodeProviderChain()` of `@aws-sdk/credential-providers` returns, without that package's
+ * Cognito and other browser-side providers.
+ *
+ * @returns {Function} credential provider
+ */
+function defaultCredentialChain() {
+    let chain;
+    return (args) => {
+        if (!chain) {
+            const { defaultProvider } = require('@aws-sdk/credential-provider-node');
+            chain = defaultProvider({});
+        }
+        return chain(args);
+    };
+}
 
 /**
  * The Vault server part of the warning key: origin and path of `api.url`, so spellings such as a
@@ -96,7 +114,7 @@ class VaultIAMAuth extends VaultBaseAuth {
         const { credentials } = config;
         this._validateCredentialsConfig(credentials);
 
-        this.__credentialChain = credentials ? () => Promise.resolve(credentials) : fromNodeProviderChain();
+        this.__credentialChain = credentials ? () => Promise.resolve(credentials) : defaultCredentialChain();
     }
 
     /**
@@ -162,7 +180,7 @@ class VaultIAMAuth extends VaultBaseAuth {
     }
 
     /**
-     * Credentials resolved by {@see @aws-sdk/credential-providers}
+     * Credentials from the config, or else from the default AWS credential chain
      *
      * @returns {Promise<AwsCredentialIdentity>}
      * @private

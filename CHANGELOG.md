@@ -8,6 +8,11 @@
 - **`long-timeout` is replaced.** The unmaintained package (last release 2016) is replaced by
   `src/longTimeout.js`, which waits out a renewal delay longer than 2^31-1 ms in steps, as before.
   The client has one runtime dependency fewer; renewal timing is unchanged.
+- **`@aws-sdk/credential-provider-node` instead of `@aws-sdk/credential-providers`.** IAM auth
+  without `credentials` in the config uses the same default AWS chain as before (environment,
+  SSO, shared ini files, web identity, process, ECS and EC2 metadata), now taken directly from
+  `@aws-sdk/credential-provider-node`. The browser-side providers, such as Cognito, are no
+  longer installed.
 
 # 3.3.0 Release notes (2026-11-12)
 

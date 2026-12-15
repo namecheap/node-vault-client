@@ -46,7 +46,7 @@
   "author": "Namecheap <opensource@namecheap.com>",
   "license": "Apache-2.0",
   "dependencies": {
-    "@aws-sdk/credential-providers": "^3.1130.0",
+    "@aws-sdk/credential-provider-node": "^3.973.0",
     "aws4": "^1.13.2"
   },
   "peerDependencies": {
